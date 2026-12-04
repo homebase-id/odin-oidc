@@ -5,6 +5,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 core="${ODIN_CORE_DIR:-../odin-core}"
 sha="${1:-$(git -C "$core" rev-parse HEAD)}"
-dotnet build odin-oidc.sln -p:OdinCoreDir="$(realpath "$core")/" >/dev/null
+dotnet build odin-oidc.sln --warnaserror -warnnotaserror:NU1903 -p:OdinCoreDir="$(realpath "$core")/" >/dev/null
 echo "$sha" > odin-core.ref
 echo "odin-core.ref -> $sha"

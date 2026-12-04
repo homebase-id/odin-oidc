@@ -17,7 +17,7 @@ RUN git clone --filter=blob:none --no-checkout "$ODIN_CORE_REPO" odin-core \
 COPY . odin-oidc
 WORKDIR /build/odin-oidc
 RUN dotnet publish src/Odin.Oidc.Login/Odin.Oidc.Login.csproj \
-      --configuration Release ${TARGETARCH:+-a $TARGETARCH} -o /out
+      --configuration Release --warnaserror -warnnotaserror:NU1903 ${TARGETARCH:+-a $TARGETARCH} -o /out
 
 FROM mcr.microsoft.com/dotnet/aspnet:9.0@sha256:22db800f670f4c21327f463df2a0bc8f0947b44f58c13e582ab4ed7e34310f3e
 WORKDIR /app

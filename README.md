@@ -95,7 +95,7 @@ the id_token's claims and userinfo's answer, which is what a site receives.
 
 ## Tests, image, CI
 
-`dotnet build odin-oidc.sln` (this repo's warnings are errors, odin-core's are not) and `dotnet test odin-oidc.sln`; the fakes are described
+`dotnet build odin-oidc.sln --warnaserror -warnnotaserror:NU1903` and `dotnet test odin-oidc.sln`; the fakes are described
 in `tests/Odin.Oidc.Login.Tests/BrokerApp.cs`. The `Dockerfile` header says how the image is built
 against the pinned odin-core commit (`scripts/bump-odin-core.sh` moves the pin); `.github/workflows/ci.yml`
 does the same on every push and proves the image runs unprivileged and read-only and that the

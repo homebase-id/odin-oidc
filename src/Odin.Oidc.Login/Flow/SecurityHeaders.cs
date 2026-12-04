@@ -8,8 +8,7 @@ namespace Odin.Oidc.Login.Flow;
 /// </summary>
 public static class SecurityHeaders
 {
-    // No form-action: browsers hold a form to it through every redirect, and each form here ends on
-    // another origin (the identity, or the relying party's callback, loopback http included).
+    // No form-action: browsers apply it to every redirect, and sign-in ends at the identity or a relying party's callback.
     public const string ContentSecurityPolicy = "default-src 'self'; frame-ancestors 'none'; base-uri 'self'";
 
     public static IApplicationBuilder UseSecurityHeaders(this IApplicationBuilder app) => app.Use(async (context, next) =>

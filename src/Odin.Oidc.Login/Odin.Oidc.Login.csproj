@@ -11,7 +11,7 @@
          here. Odin.Services is deliberately not referenced: the few wire DTOs are copied into YouAuth/. -->
     <ProjectReference Include="$(OdinCoreDir)src/core/Odin.Core/Odin.Core.csproj" />
     <ProjectReference Include="$(OdinCoreDir)src/core/Odin.Core.Cryptography/Odin.Core.Cryptography.csproj" />
-    <!-- Lifts odin-core's 9.0.2 past GHSA-x33c-w48q-qrgc until odin-core.ref moves to a patched commit. -->
+    <!-- Lifts odin-core's 9.0.2 past GHSA-x33c-w48q-qrgc; remove it, and -warnnotaserror:NU1903, once odin-core.ref has a patched version. -->
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="9.0.23" />
   </ItemGroup>
 
