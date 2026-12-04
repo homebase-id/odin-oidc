@@ -69,7 +69,8 @@ public class HardeningTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), html);
         Assert.That(response.Headers.GetValues("Content-Security-Policy").Single(),
-            Does.Contain("default-src 'self'").And.Contain("frame-ancestors 'none'").And.Contain("form-action 'self'").And.Not.Contain("unsafe-inline"));
+            Does.Contain("default-src 'self'").And.Contain("frame-ancestors 'none'").And.Not.Contain("unsafe-inline")
+                .And.Not.Contain("form-action"), "a form is held to form-action through its redirects, and the login form's goes to the identity");
         Assert.That(response.Headers.GetValues("X-Content-Type-Options").Single(), Is.EqualTo("nosniff"));
         Assert.That(response.Headers.GetValues("Referrer-Policy").Single(), Is.EqualTo("no-referrer"));
         Assert.That(response.Headers.CacheControl?.NoStore, Is.True, "a sign-in page is never served from a cache");
@@ -80,24 +81,6 @@ public class HardeningTests
         var css = await browser.GetAsync("/site.css");
         Assert.That(css.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         Assert.That(css.Headers.CacheControl?.Public, Is.True, "and it may be cached; the version in its link busts it");
-    }
-
-    [Test]
-    public async Task TheLoginFormMayFollowItsRedirectToTheIdentity()
-    {
-        using var app = new BrokerApp();
-        using var browser = app.CreateClient();
-        var page = await browser.GetAsync("/login?login_challenge=ch1");
-        var html = await page.Content.ReadAsStringAsync();
-        var retyped = await BrokerApp.PostFormAsync(browser, "/login", html, new() { ["login_challenge"] = "ch1", ["identity"] = "not a domain" });
-        var sent = await BrokerApp.PostFormAsync(browser, "/login", html, new() { ["login_challenge"] = "ch1", ["identity"] = Frodo });
-
-        Assert.That(sent.Headers.Location?.Scheme, Is.EqualTo("https"), "the form's answer sends the browser to the identity's own https host");
-        foreach (var shown in new[] { page, retyped })
-        {
-            Assert.That(shown.Headers.GetValues("Content-Security-Policy").Single(), Does.Contain("form-action 'self' https:"),
-                "browsers hold the form to form-action through that redirect; 'self' alone blocked the sign-in");
-        }
     }
 
     [TestCase("/youauth/callback?state=x", HttpStatusCode.BadRequest)]

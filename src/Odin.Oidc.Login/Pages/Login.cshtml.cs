@@ -81,7 +81,6 @@ public sealed class LoginModel(HydraAdminClient hydra, YouAuthClient youAuth, Lo
 
     private void Show(string loginChallenge, HydraLoginRequest request, string identity)
     {
-        Response.Headers.ContentSecurityPolicy = SecurityHeaders.LoginContentSecurityPolicy;
         LoginChallenge = loginChallenge;
         RelyingParty = RelyingParty.From(request.Client, request.RequestUrl);
         Identity = identity;
