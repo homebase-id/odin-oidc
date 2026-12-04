@@ -82,6 +82,24 @@ public class HardeningTests
         Assert.That(css.Headers.CacheControl?.Public, Is.True, "and it may be cached; the version in its link busts it");
     }
 
+    [Test]
+    public async Task TheLoginFormMayFollowItsRedirectToTheIdentity()
+    {
+        using var app = new BrokerApp();
+        using var browser = app.CreateClient();
+        var page = await browser.GetAsync("/login?login_challenge=ch1");
+        var html = await page.Content.ReadAsStringAsync();
+        var retyped = await BrokerApp.PostFormAsync(browser, "/login", html, new() { ["login_challenge"] = "ch1", ["identity"] = "not a domain" });
+        var sent = await BrokerApp.PostFormAsync(browser, "/login", html, new() { ["login_challenge"] = "ch1", ["identity"] = Frodo });
+
+        Assert.That(sent.Headers.Location?.Scheme, Is.EqualTo("https"), "the form's answer sends the browser to the identity's own https host");
+        foreach (var shown in new[] { page, retyped })
+        {
+            Assert.That(shown.Headers.GetValues("Content-Security-Policy").Single(), Does.Contain("form-action 'self' https:"),
+                "browsers hold the form to form-action through that redirect; 'self' alone blocked the sign-in");
+        }
+    }
+
     [TestCase("/youauth/callback?state=x", HttpStatusCode.BadRequest)]
     [TestCase("/login?login_challenge=unknown", HttpStatusCode.InternalServerError)]
     public async Task TheErrorPageCarriesTheSameHeaders(string path, HttpStatusCode expected)
