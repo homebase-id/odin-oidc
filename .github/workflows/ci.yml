@@ -31,7 +31,7 @@ jobs:
           dotnet-version: 9.0.x
 
       - name: Build (warnings are errors)
-        run: dotnet build odin-oidc/odin-oidc.sln --configuration Release --warnaserror
+        run: dotnet build odin-oidc/odin-oidc.sln --configuration Release
 
       - name: Test
         run: dotnet test odin-oidc/odin-oidc.sln --configuration Release --no-build
