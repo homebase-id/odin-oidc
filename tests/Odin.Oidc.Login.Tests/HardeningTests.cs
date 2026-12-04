@@ -69,7 +69,8 @@ public class HardeningTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), html);
         Assert.That(response.Headers.GetValues("Content-Security-Policy").Single(),
-            Does.Contain("default-src 'self'").And.Contain("frame-ancestors 'none'").And.Contain("form-action 'self'").And.Not.Contain("unsafe-inline"));
+            Does.Contain("default-src 'self'").And.Contain("frame-ancestors 'none'").And.Not.Contain("unsafe-inline")
+                .And.Not.Contain("form-action"), "a form is held to form-action through its redirects, and the login form's goes to the identity");
         Assert.That(response.Headers.GetValues("X-Content-Type-Options").Single(), Is.EqualTo("nosniff"));
         Assert.That(response.Headers.GetValues("Referrer-Policy").Single(), Is.EqualTo("no-referrer"));
         Assert.That(response.Headers.CacheControl?.NoStore, Is.True, "a sign-in page is never served from a cache");
