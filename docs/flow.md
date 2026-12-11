@@ -13,12 +13,12 @@ sequenceDiagram
     app->>hydra: relay GET /oauth2/auth
     hydra->>app: 302 /login?login_challenge
     app->>app: skip? accept at once. Else ask "which identity?" (login_hint prefilled)
-    app->>idn: 302 YouAuth [030] /api/owner/v1/youauth/authorize<br/>client_type=domain, client_id=broker host,<br/>redirect_uri=https://broker/youauth/callback, public_key, state, cipher=aes-gcm
+    app->>idn: 302 YouAuth [030] /api/v2/youauth/authorize<br/>client_type=domain, client_id=broker host,<br/>redirect_uri=https://broker/youauth/callback, public_key, state, cipher=aes-gcm
     idn->>app: YouAuth [030] fetches https://broker/.well-known/youauth-client.json<br/>{name: "Homebase Sign-in", redirect_uris: [callback]}
     idn->>idn: Sam signs in and consents (owner console)
     idn->>app: 302 YouAuth [080] /youauth/callback?identity&public_key&salt&state
     app->>app: state matches the flow cookie; derive exchange secret (ECDH P-384 + HKDF)
-    app->>idn: YouAuth [100] POST /api/owner/v1/youauth/token {secret_digest}
+    app->>idn: YouAuth [100] POST /api/v2/youauth/token {secret_digest}
     idn->>app: YouAuth [140] sealed client access token, cipher=aes-gcm
     app->>app: YouAuth [150] open it: 33 bytes = proof of identity
     app->>idn: POST /api/v2/auth/logout (Bearer token): release the registration

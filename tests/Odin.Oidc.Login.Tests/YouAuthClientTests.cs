@@ -26,7 +26,7 @@ public class YouAuthClientTests
     {
         var (url, state, privateKey) = Client(new FakeIdentity(Frodo)).Begin(Frodo);
 
-        Assert.That(url.ToString(), Does.StartWith($"https://{Frodo}/api/owner/v1/youauth/authorize?"));
+        Assert.That(url.ToString(), Does.StartWith($"https://{Frodo}/api/v2/youauth/authorize?"));
         var query = QueryHelpers.ParseQuery(url.Query);
         Assert.That(query["client_type"].ToString(), Is.EqualTo("domain"));
         Assert.That(query["client_id"].ToString(), Is.EqualTo("oidc.example.org"), "the client id is the broker's host, which is what the identity trusts");
@@ -58,7 +58,7 @@ public class YouAuthClientTests
         var token = await client.CompleteAsync(Frodo, privateKey, callback["public_key"], callback["salt"], CancellationToken.None);
 
         Assert.That(token, Is.EqualTo(identity.ClientAuthToken), "both sides derived the same exchange secret and GCM opened cleanly");
-        var (_, body) = identity.Handler.Requests.Single(r => r.request.RequestUri!.AbsolutePath == "/api/owner/v1/youauth/token");
+        var (_, body) = identity.Handler.Requests.Single(r => r.request.RequestUri!.AbsolutePath == "/api/v2/youauth/token");
         var digest = System.Text.Json.JsonDocument.Parse(body!).RootElement.GetProperty("secret_digest").GetString();
         Assert.That(digest, Is.EqualTo(identity.ExpectedDigest), "YouAuth [100]: the digest of the exchange secret, base64");
     }
