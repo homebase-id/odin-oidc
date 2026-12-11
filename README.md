@@ -4,7 +4,8 @@ An OpenID Connect broker for Homebase identities: any software that speaks OIDC 
 "Sign in with Homebase". The issuer is [Ory Hydra](https://github.com/ory/hydra), unmodified;
 the login-and-consent app in `src/Odin.Oidc.Login` is ours, and it proves who the user is with
 the YouAuth flow against the user's own identity server. The OIDC subject is the identity's
-domain. See `docs/flow.md` for the sequence and for what is stored where, and `docs/production.md` for running it.
+domain. The identity must run odin-core v0.1.996 or later, the first with YouAuth's V2 routes; on
+an older one the sign-in stops at a 404 on the identity. See `docs/flow.md` for the sequence and for what is stored where, and `docs/production.md` for running it.
 
 ## Running locally
 
@@ -47,8 +48,8 @@ curl https://collab.dotyou.cloud:8443/.well-known/youauth-client.json
 ```
 
 `appsettings.Development.json` sets `Broker:PublicOrigin` to `https://collab.dotyou.cloud:8443` and
-Kestrel's endpoint to that port and certificate; `LOGIN_APP_URL` in `docker/.env` must match. With odin-core's dev identity host and the
-odin-js owner app running as its README describes, the whole flow runs locally: open
+Kestrel's endpoint to that port and certificate; `LOGIN_APP_URL` in `docker/.env` must match. With odin-core's dev identity host (v0.1.996 or later, whatever
+`odin-core.ref` says: the pin is for the build) and the odin-js owner app running as its README describes, the whole flow runs locally: open
 http://127.0.0.1:5555, click the authorize link, type `frodo.dotyou.cloud`, sign in and approve at
 frodo, and the demo relying party shows an id_token whose `sub` is `frodo.dotyou.cloud`.
 

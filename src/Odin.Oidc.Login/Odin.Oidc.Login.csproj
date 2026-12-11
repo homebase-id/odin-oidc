@@ -13,6 +13,8 @@
     <ProjectReference Include="$(OdinCoreDir)src/core/Odin.Core.Cryptography/Odin.Core.Cryptography.csproj" />
     <!-- Lifts odin-core's 9.0.2 past GHSA-x33c-w48q-qrgc; remove it, and -warnnotaserror:NU1903, once odin-core.ref has a patched version. -->
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="9.0.23" />
+    <!-- Lifts odin-core's 10.0.5 (via Microsoft.Extensions.Logging.Console) past GHSA-jhxf-6qff-p2jg; remove it once odin-core.ref brings System.Text.Json 10.0.16 or later. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

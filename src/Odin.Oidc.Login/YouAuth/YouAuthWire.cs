@@ -4,14 +4,15 @@ namespace Odin.Oidc.Login.YouAuth;
 
 /// <summary>
 /// The YouAuth wire vocabulary this app speaks, copied from odin-core rather than referencing
-/// Odin.Services: <c>YouAuthDefaults</c>, <c>OwnerApiPathConstants</c>, <c>UnifiedApiRouteConstants</c>,
+/// Odin.Services or Odin.Hosting: <c>YouAuthDefaults</c>, <c>UnifiedApiRouteConstants</c>,
 /// and the reference client's <c>Models/</c>. The flow is documented in odin-core's
 /// docs/youauth-unified-authorization.md; step numbers here are its.
 /// </summary>
 public static class YouAuthWire
 {
-    public const string AuthorizePath = "/api/owner/v1/youauth/authorize";
-    public const string TokenPath = "/api/owner/v1/youauth/token";
+    // odin-core v0.1.996+; an older identity has only /api/owner/v1/youauth/*.
+    public const string AuthorizePath = "/api/v2/youauth/authorize";
+    public const string TokenPath = "/api/v2/youauth/token";
     /// <summary>Deletes the caller's own client registration at the identity (V2AuthController).</summary>
     public const string LogoutPath = "/api/v2/auth/logout";
 

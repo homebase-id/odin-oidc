@@ -68,7 +68,7 @@ public sealed class FakeIdentity
 
         switch (request.Method.Method, request.RequestUri.AbsolutePath)
         {
-            case ("POST", "/api/owner/v1/youauth/token"):
+            case ("POST", "/api/v2/youauth/token"):
             {
                 var digest = JsonDocument.Parse(body!).RootElement.GetProperty("secret_digest").GetString();
                 if (digest != ExpectedDigest)
