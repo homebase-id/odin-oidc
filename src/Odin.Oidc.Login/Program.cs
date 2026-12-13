@@ -8,7 +8,6 @@ using Odin.Oidc.Login.Options;
 using Odin.Oidc.Login.Registration;
 using Odin.Oidc.Login.Try;
 using Odin.Oidc.Login.YouAuth;
-using IPNetwork = Microsoft.AspNetCore.HttpOverrides.IPNetwork;
 
 var builder = WebApplication.CreateBuilder(args);
 var options = builder.Configuration.GetSection(BrokerOptions.Section).Get<BrokerOptions>() ?? new BrokerOptions();
@@ -96,10 +95,10 @@ if (options.TrustedProxyNetworks.Count > 0)
         ForwardLimit = 1,
     };
     forwarded.KnownProxies.Clear();
-    forwarded.KnownNetworks.Clear();
+    forwarded.KnownIPNetworks.Clear();
     foreach (var cidr in options.TrustedProxyNetworks)
     {
-        forwarded.KnownNetworks.Add(IPNetwork.Parse(cidr));
+        forwarded.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(cidr));
     }
     app.UseForwardedHeaders(forwarded);
     app.Logger.LogInformation("Believing X-Forwarded-* headers from {networks}", string.Join(", ", options.TrustedProxyNetworks));

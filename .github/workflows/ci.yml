@@ -28,10 +28,10 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Build (warnings are errors)
-        run: dotnet build odin-oidc/odin-oidc.sln --configuration Release --warnaserror -warnnotaserror:NU1903
+        run: dotnet build odin-oidc/odin-oidc.sln --configuration Release --warnaserror
 
       - name: Test
         run: dotnet test odin-oidc/odin-oidc.sln --configuration Release --no-build
