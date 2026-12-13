@@ -3,8 +3,8 @@
 # Directory.Build.props). Build:
 #   docker build --build-arg ODIN_CORE_SHA=$(cat odin-core.ref) -t odin-oidc-login .
 # Plain `docker build` leaves TARGETARCH empty and publishes for the host; `docker buildx build
-# --platform linux/arm64` sets it and cross-compiles.
-FROM mcr.microsoft.com/dotnet/sdk:9.0@sha256:1dfdb27e9c2c345cb598925ccf6b13719ecfebea8467bd4745c23a3c108cdf84 AS build
+# --platform linux/arm64` sets it, and the build stage then runs emulated (publish.yml builds amd64 only).
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 ARG TARGETARCH
 ARG ODIN_CORE_SHA
 ARG ODIN_CORE_REPO=https://github.com/homebase-id/odin-core.git
@@ -17,9 +17,10 @@ RUN git clone --filter=blob:none --no-checkout "$ODIN_CORE_REPO" odin-core \
 COPY . odin-oidc
 WORKDIR /build/odin-oidc
 RUN dotnet publish src/Odin.Oidc.Login/Odin.Oidc.Login.csproj \
-      --configuration Release --warnaserror -warnnotaserror:NU1903 ${TARGETARCH:+-a $TARGETARCH} -o /out
+      --configuration Release --warnaserror ${TARGETARCH:+-a $TARGETARCH} -o /out
 
-FROM mcr.microsoft.com/dotnet/aspnet:9.0@sha256:22db800f670f4c21327f463df2a0bc8f0947b44f58c13e582ab4ed7e34310f3e
+# This digest is the runtime's security patch level: NuGetAudit does not see framework packages on net10.0.
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
 WORKDIR /app
 COPY --from=build /out .
 # Behind a TLS-terminating proxy: plain http on the image's default port 8080, Kestrel's own

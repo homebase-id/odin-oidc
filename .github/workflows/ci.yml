@@ -26,15 +26,20 @@ jobs:
           ref: ${{ steps.core.outputs.sha }}
           path: odin-core
 
+      # The SDK global.json names, which the Dockerfile's sdk image carries too.
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          global-json-file: odin-oidc/global.json
 
+      # From odin-oidc/, where global.json is; the test project, not the .sln, so odin-core's projects
+      # (outside it) build in Release too.
       - name: Build (warnings are errors)
-        run: dotnet build odin-oidc/odin-oidc.sln --configuration Release --warnaserror -warnnotaserror:NU1903
+        working-directory: odin-oidc
+        run: dotnet build tests/Odin.Oidc.Login.Tests --configuration Release --warnaserror
 
       - name: Test
-        run: dotnet test odin-oidc/odin-oidc.sln --configuration Release --no-build
+        working-directory: odin-oidc
+        run: dotnet test tests/Odin.Oidc.Login.Tests --configuration Release --no-build
 
       - name: Docker image builds
         run: docker build --build-arg ODIN_CORE_SHA=${{ steps.core.outputs.sha }} -t odin-oidc-login odin-oidc
