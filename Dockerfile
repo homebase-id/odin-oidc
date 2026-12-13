@@ -19,6 +19,7 @@ WORKDIR /build/odin-oidc
 RUN dotnet publish src/Odin.Oidc.Login/Odin.Oidc.Login.csproj \
       --configuration Release --warnaserror ${TARGETARCH:+-a $TARGETARCH} -o /out
 
+# This digest is the runtime's security patch level: NuGetAudit does not see framework packages on net10.0.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
 WORKDIR /app
 COPY --from=build /out .
