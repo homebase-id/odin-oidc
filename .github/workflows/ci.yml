@@ -30,11 +30,12 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      # The test project, not the .sln: odin-core's projects are outside it and would build in Debug.
       - name: Build (warnings are errors)
-        run: dotnet build odin-oidc/odin-oidc.sln --configuration Release --warnaserror
+        run: dotnet build odin-oidc/tests/Odin.Oidc.Login.Tests --configuration Release --warnaserror
 
       - name: Test
-        run: dotnet test odin-oidc/odin-oidc.sln --configuration Release --no-build
+        run: dotnet test odin-oidc/tests/Odin.Oidc.Login.Tests --configuration Release --no-build
 
       - name: Docker image builds
         run: docker build --build-arg ODIN_CORE_SHA=${{ steps.core.outputs.sha }} -t odin-oidc-login odin-oidc

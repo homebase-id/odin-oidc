@@ -3,7 +3,7 @@
 # Directory.Build.props). Build:
 #   docker build --build-arg ODIN_CORE_SHA=$(cat odin-core.ref) -t odin-oidc-login .
 # Plain `docker build` leaves TARGETARCH empty and publishes for the host; `docker buildx build
-# --platform linux/arm64` sets it and cross-compiles.
+# --platform linux/arm64` sets it, and the build stage then runs emulated (publish.yml builds amd64 only).
 FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 ARG TARGETARCH
 ARG ODIN_CORE_SHA

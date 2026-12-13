@@ -9,7 +9,8 @@ an older one the sign-in stops at a 404 on the identity. See `docs/flow.md` for 
 
 ## Running locally
 
-Prerequisites: Docker with compose, the .NET 10 SDK, and a sibling checkout of
+Prerequisites: Docker with compose, a current .NET 10 SDK (a local run uses its runtime and that
+runtime's security patches), and a sibling checkout of
 [odin-core](https://github.com/homebase-id/odin-core) at `../odin-core` (the login app references
 its `Odin.Core` and `Odin.Core.Cryptography` projects; `odin-core.ref` names the commit CI builds
 against).
